@@ -1,19 +1,19 @@
 # GalonGuard
 
-**Snap-on UV-C, optical turbidity, and flow safety monitor for Indonesian refill water depots (*Depot Air Minum Isi Ulang* / DAMIU).**
+**5-minute 1/2" inline union monitor & clip-on UV ballast sensor for Indonesian refill water depots (*Depot Air Minum Isi Ulang* / DAMIU).**
 
-- **Live Concept Site:** `https://madbooi.github.io/galonguard/`
+- **Live Site:** `https://madbooi.github.io/galonguard/`
 - **Author:** Sammy Alimam (Bali, Indonesia)
-- **Status:** Concept & bench prototype build (Jan–Feb 2027)
+- **Status:** Open-source hardware prototype & Bali field build (Jan 2027)
 
-## The Problem
-- **36.9% of Indonesian households** (~100 million people) rely on neighborhood refill water depots (Rp 4,000–7,000 per 19L galon) as their main drinking water source (Kemenkes RI SKAMRT).
-- **43.40% of refill water samples fail for fecal *E. coli***, largely due to silent UV-C lamp degradation, mineral fouling on the quartz sleeve, and skipped monthly Rp 150,000–300,000 lab tests.
+## Architecture (Zero Pipe Cutting, Zero Expensive 254nm SiC Sensors)
+1. **UV Ballast Power + 9,000-Hour Lamp Lifespan:** Non-invasive `SCT-013` AC current clamp clipped onto the UV ballast power cord detects dead/unplugged ballasts instantly, paired with an onboard ESP32 EEPROM runtime counter that flags bulbs exceeding their 9,000-hour germicidal lifespan.
+2. **Inline Water Clarity & UV Dose Speed:** Single threaded **1/2" inline union manifold** (screws into the existing outlet union before the filling faucet) housing an optical turbidity sensor and `YF-S201` Hall-effect flow sensor.
+3. **Tamper-Evident Live Heartbeat QR:** Public QR page shows `"UV & Filtration Active"` (never claiming post-nozzle sterility) with a live timestamp. Unplugging the device automatically flips the public QR page to `"Monitor Offline"`.
 
-## The Solution
-- **Zero pipe drilling:** Clamps a light-tight UV-C optical sensor hood onto the existing removable quartz glass sleeve end-cap of standard 304 stainless-steel DAMIU sterilizers.
-- **24/7 physical-layer monitoring:** Tracks UV-C irradiance, inline optical turbidity, and water flow with a street-visible Green/Red LED ring and a customer-scannable live QR trust badge.
-- **95%+ cheaper than industrial incumbents:** Target commercial price of **~$45 (Rp 720,000)** + Rp 30,000/mo QR badge vs. $1,500–$4,500+ industrial monitored UV systems.
+## Realistic Commercial Model
+- **Bench Prototype BOM:** ~Rp 330,000 ($21) using off-the-shelf Tokopedia/Shopee parts (`hardware/BOM_TOKOPEDIA.md`).
+- **Commercial Go-To-Market:** Hardware-as-a-Service (**Rp 250k refundable deposit + Rp 95k/month**, covering IP65 enclosure, live QR heartbeat, and free replacement warranty) or **$89 (Rp 1.4M)** direct sale (~94–97% below $1,500–$4,500 industrial UV monitors).
 
 ## Honest Scope
-GalonGuard complements — and does not replace — official Kemenkes *Sertifikat Laik Higiene Sanitasi* (SLHS) microbiological lab inspections. The Rp 350,000 bench proof-of-concept uses a `GUVA-S12SD` (240–370nm) photodiode before commercial v1 transitions to a narrowband 254nm AlGaN/SiC UV-C photodiode.
+GalonGuard verifies the UV & filtration stage 24/7 between scheduled lab checks. It complements — and does not replace — official Kemenkes *Sertifikat Laik Higiene Sanitasi* (SLHS) microbiological lab inspections or post-nozzle jug/cap hygiene.

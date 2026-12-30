@@ -2,73 +2,91 @@
   const SIM_MODES = {
     safe: {
       state: 'safe',
-      heroReadout: '<strong>Safe to dispense</strong> — 84 uW/cm² UV-C · 0.8 NTU',
-      deviceState: 'GREEN — STERILIZING',
-      uv: '84',
+      heroReadout: '<strong>UV &amp; filtration active</strong> — 40W lamp · 0.8 NTU · 2,140h / 9,000h',
+      deviceState: 'GREEN — UV & FILTRATION ACTIVE',
+      uv: '40W',
+      hours: '2,140',
       ntu: '0.8',
       flow: '4.2',
-      time: 'Live · 2s ago',
+      depotTime: 'Depot #BLI-04 · Live 2s ago',
       explanation:
-        'UV-C irradiance exceeds the germicidal threshold and water clarity is below 2.0 NTU. The depot LED ring stays green and the public QR page shows verified status.',
-      qrVerdict: 'Verified Safe',
-      qrDetail: 'UV-C active · Clear flow · Updated 2s ago',
-      qrNote: 'Customer scans the sticker on the glass counter before paying Rp 5,000.'
+        'UV ballast is drawing normal current, lamp runtime is well within 9,000 hours, water clarity is below 2.0 NTU, and flow rate stays within UV dose limits.',
+      qrVerdict: 'UV & Filtration Active',
+      qrDetail: '40W UV on · 0.8 NTU clear · Signal 2s ago',
+      qrNote: '<strong>Customer check:</strong> Inspect filling nozzle &amp; cap seal, and confirm monthly Kemenkes SLHS lab certificate on the wall.'
     },
     'uv-fail': {
       state: 'fault',
-      heroReadout: '<strong>Stop — UV-C fault</strong> — 9 uW/cm² UV-C · 0.9 NTU',
-      deviceState: 'RED — UV-C LAMP FAULT',
-      uv: '9',
+      heroReadout: '<strong>Maintenance alert</strong> — 0W ballast draw (or &gt;9,000h lamp)',
+      deviceState: 'RED — UV BALLAST / LAMP LIFESPAN FAULT',
+      uv: '0W',
+      hours: '9,012',
       ntu: '0.9',
       flow: '4.1',
-      time: 'Alert · just now',
+      depotTime: 'Depot #BLI-04 · Alert just now',
       explanation:
-        'The UV lamp still glows faint visible blue to the naked eye, but germicidal 254nm output collapsed below safe levels. GalonGuard turns red immediately and warns the owner to replace the bulb.',
-      qrVerdict: 'Check Maintenance',
-      qrDetail: 'UV-C output below safe threshold · Flagged just now',
-      qrNote: 'Owner gets alerted immediately instead of waiting up to 29 days for the next lab test.'
+        'SCT-013 detected UV ballast power loss (or the onboard EEPROM timer passed the 9,000-hour germicidal lamp limit). Owner receives a private WhatsApp alert immediately.',
+      qrVerdict: 'UV Maintenance Needed',
+      qrDetail: 'UV ballast off or lamp past 9,000h · Flagged just now',
+      qrNote: '<strong>Owner notified:</strong> Swap UV bulb or check ballast wiring instead of running blind for up to 29 days.'
     },
     turbid: {
       state: 'fault',
-      heroReadout: '<strong>Stop — Cloudy water</strong> — 31 uW/cm² UV-C · 6.4 NTU',
-      deviceState: 'RED — HIGH TURBIDITY / FOULED SLEEVE',
-      uv: '31',
+      heroReadout: '<strong>Clarity alert</strong> — 6.4 NTU cloudy water detected',
+      deviceState: 'RED — HIGH TURBIDITY (&gt;2.0 NTU)',
+      uv: '40W',
+      hours: '2,140',
       ntu: '6.4',
       flow: '3.9',
-      time: 'Alert · just now',
+      depotTime: 'Depot #BLI-04 · Alert just now',
       explanation:
-        'Suspended sediment or mineral scale on the quartz sleeve is blocking UV-C penetration. GalonGuard flags the depot to clean the sleeve and flush sediment cartridges.',
-      qrVerdict: 'Filter Check Needed',
-      qrDetail: 'Water clarity above 2.0 NTU · Flagged just now',
-      qrNote: 'Prevents untreated cloudy water from being dispensed into 19L household galons.'
+        'Suspended sediment in the 1/2" inline manifold is blocking IR clarity. Cloudy water shields bacteria from UV-C even when the lamp is powered on.',
+      qrVerdict: 'Filter Flush Needed',
+      qrDetail: 'Clarity above 2.0 NTU · Flagged just now',
+      qrNote: '<strong>Owner notified:</strong> Flush sediment cartridges and inspect source tank before refilling.'
+    },
+    unplugged: {
+      state: 'offline',
+      heroReadout: '<strong>Offline</strong> — No heartbeat signal for 3 hours',
+      deviceState: 'OFFLINE — NO HEARTBEAT SIGNAL',
+      uv: '--',
+      hours: '--',
+      ntu: '--',
+      flow: '--',
+      depotTime: 'Depot #BLI-04 · Last seen 3h ago',
+      explanation:
+        'Dead-man heartbeat protection: if a depot unplugs GalonGuard to hide a red fault, the public QR page automatically flips to Offline instead of showing a stale green badge.',
+      qrVerdict: 'Monitor Offline',
+      qrDetail: 'No live signal for 3 hours · Cannot verify UV status',
+      qrNote: '<strong>Anti-tamper:</strong> Depots cannot fake an active green badge by unplugging the monitor.'
     }
   };
 
   const BOM_VIEWS = {
     prototype: {
       summary:
-        'Built from off-the-shelf Tokopedia parts in Indonesia for ~Rp 350,000 ($22) to prove the hardware loop before manufacturing.',
+        'Built from off-the-shelf Tokopedia/Shopee parts in Indonesia for ~Rp 330,000 ($21) — zero expensive narrowband UV-C photodiodes required.',
       footnote:
-        'Prototype funded by local web design revenue — zero external investor dependency.',
+        'Commercial v1 prices realistically for IP65 enclosures, humid Bali depot warranties, and free sensor swaps.',
       rows: [
-        ['ESP32 DevKit', 'Wi-Fi microcontroller + web telemetry', 'Rp 75,000', false],
-        ['GUVA-S12SD UV Sensor', '240–370nm photodiode (bench proof-of-concept)', 'Rp 42,000', false],
-        ['Optical Turbidity Sensor', 'Inline NTU cloudiness detection', 'Rp 135,000', false],
-        ['YF-S201 Flow Sensor', 'Hall-effect water flow verification', 'Rp 48,000', false],
-        ['LED Ring + PVC Test Pipe', 'Green/Red status ring + light-tight hood', 'Rp 50,000', false],
-        ['Total Bench Prototype BOM', 'Self-funded build · Tokopedia Indonesia', '~Rp 350,000 ($22)', true]
+        ['ESP32 DevKit', 'Wi-Fi AP + 9,000h lamp EEPROM counter', 'Rp 75,000', false],
+        ['SCT-013 AC Current Clamp', 'Non-invasive UV ballast power detection', 'Rp 45,000', false],
+        ['Optical Turbidity Sensor', 'Inline NTU clarity check (with 5V→3.3V divider)', 'Rp 125,000', false],
+        ['YF-S201 Flow Sensor (1/2")', 'Hall-effect flow speed & UV dose check', 'Rp 40,000', false],
+        ['WS2812B LED Ring + Fittings', '12-LED ring + breadboard + 1/2" PVC union', 'Rp 45,000', false],
+        ['Total Bench Prototype BOM', 'Tokopedia & Shopee Indonesia', '~Rp 330,000 ($21)', true]
       ]
     },
     commercial: {
       summary:
-        'Target commercial v1 swaps to a narrowband 254nm AlGaN/SiC UV-C photodiode and injection-molded clamp at ~$15 OEM BOM, retailing at ~$45 (Rp 720,000).',
+        'Realistic commercial COGS (~$22–$26 including IP65 housing, PSU, and warranty reserve) supports either an $89 (Rp 1.4M) direct sale or a zero-CapEx Hardware-as-a-Service plan.',
       footnote:
-        'Depot payback under 2 weeks if verified trust wins just 4 extra 19L refills per day (+Rp 20,000/day).',
+        'HaaS (Rp 250k deposit + Rp 95k/mo) removes upfront risk for small depots and covers free hardware swaps in humid environments.',
       rows: [
-        ['Target OEM Hardware BOM', 'ESP32-C3 + 254nm AlGaN/SiC photodiode + inline turbidity/flow', '~$15 (Rp 240k)', false],
-        ['Target Retail Hardware Price', 'Snap-on collar + clamp + power adapter (95%+ below incumbents)', '~$45 (Rp 720k)', false],
-        ['Live QR Trust Subscription', 'Hosted live status page + depot WhatsApp fault alerts', 'Rp 30,000 / mo', false],
-        ['Gross Hardware Margin', 'Direct depot & equipment distributor channel', '~67%', true]
+        ['Scaled OEM Hardware + IP65 COGS', 'ESP32-C3 + CT clamp + inline turbidity/flow + IP65 housing + PSU', '~$22–$26 (Rp 350k–415k)', false],
+        ['Direct Purchase Option', '94–97% below $1,500–$4,500 industrial UV monitors', '$89 (Rp 1,400,000)', false],
+        ['HaaS Plan (Primary Go-To-Market)', 'Refundable Rp 250k deposit + live QR heartbeat + free swap warranty', 'Rp 95,000 / mo', false],
+        ['Depot Payback (HaaS)', 'Covered by selling just 1 extra 19L galon/day (+Rp 150k/mo)', '< 1 month', true]
       ]
     }
   };
@@ -80,9 +98,10 @@
   const simPanel = document.getElementById('sim-panel');
   const simDeviceState = document.getElementById('sim-device-state');
   const valUv = document.getElementById('val-uv');
+  const valHours = document.getElementById('val-hours');
   const valNtu = document.getElementById('val-ntu');
   const valFlow = document.getElementById('val-flow');
-  const valTime = document.getElementById('val-time');
+  const qrDepotId = document.getElementById('qr-depot-id');
   const simExplanation = document.getElementById('sim-explanation');
   const qrVerdict = document.getElementById('qr-verdict');
   const qrDetail = document.getElementById('qr-detail');
@@ -102,13 +121,14 @@
     if (simPanel) simPanel.dataset.state = mode.state;
     if (simDeviceState) simDeviceState.textContent = mode.deviceState;
     if (valUv) valUv.textContent = mode.uv;
+    if (valHours) valHours.textContent = mode.hours;
     if (valNtu) valNtu.textContent = mode.ntu;
     if (valFlow) valFlow.textContent = mode.flow;
-    if (valTime) valTime.textContent = mode.time;
+    if (qrDepotId) qrDepotId.textContent = mode.depotTime;
     if (simExplanation) simExplanation.textContent = mode.explanation;
     if (qrVerdict) qrVerdict.textContent = mode.qrVerdict;
     if (qrDetail) qrDetail.textContent = mode.qrDetail;
-    if (qrNote) qrNote.textContent = mode.qrNote;
+    if (qrNote) qrNote.innerHTML = mode.qrNote;
 
     simButtons.forEach((btn) => {
       btn.setAttribute('aria-pressed', String(btn.dataset.mode === modeKey));

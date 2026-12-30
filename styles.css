@@ -159,6 +159,21 @@ body {
   --state-color: var(--fault);
 }
 
+.hero-observer[data-state="offline"],
+.hero-diagram[data-state="offline"],
+.simulator-panel[data-state="offline"] {
+  --state-color: #5A6B6E;
+}
+
+.hero-diagram[data-mode="unplugged"] .uv-beam,
+.hero-diagram[data-mode="unplugged"] .uv-photons,
+.hero-diagram[data-mode="unplugged"] .uv-ray,
+.hero-diagram[data-mode="unplugged"] .signal-wire {
+  opacity: 0.15;
+}
+
+.swatch-offline { background: #5A6B6E; }
+
 .motion-toggle {
   justify-self: start;
   padding: 0.35rem 0.7rem;

@@ -1,25 +1,21 @@
-# GalonGuard — ESP32 Wiring Guide
+# GalonGuard — ESP32 Wiring Guide (v2: SCT-013 + Inline Turbidity/Flow)
 
 ## Pin Mapping Table (ESP32 DevKit V1)
 
 | Module | Module Pin | Connect To | Protection / Note |
 | :--- | :--- | :--- | :--- |
-| **GUVA-S12SD (UV)** | `VCC` | `3V3` | Native 3.3V sensor |
-| **GUVA-S12SD (UV)** | `GND` | `GND` | Common ground |
-| **GUVA-S12SD (UV)** | `OUT` | `GPIO 34` (ADC1_CH6) | Direct (output stays <1.2V) |
-| **Turbidity Module** | `VCC` | `VIN` (5V USB) | Needs 5V for IR LED + op-amp |
-| **Turbidity Module** | `GND` | `GND` | Common ground |
-| **Turbidity Module** | `A0` (Analog) | **10kΩ → `GPIO 35` ← 20kΩ → `GND`** | **5V → 3.3V divider required** (set switch on board to `A`) |
-| **YF-S201 (Flow)** | Red (`VCC`) | `VIN` (5V USB) | Needs 5V |
-| **YF-S201 (Flow)** | Black (`GND`) | `GND` | Common ground |
-| **YF-S201 (Flow)** | Yellow (`SIG`) | **10kΩ → `GPIO 27` ← 20kΩ → `GND`** | **5V → 3.3V divider required** |
-| **WS2812B 12-LED Ring** | `5V` | `VIN` (5V USB) | Keep brightness ≤ 60/255 when USB-powered |
-| **WS2812B 12-LED Ring** | `GND` | `GND` | Common ground |
-| **WS2812B 12-LED Ring** | `DIN` | **330Ω → `GPIO 26`** | Series resistor protects first LED |
+| **SCT-013-010 / 030 (UV Ballast Clamp)** | Tip (`3.5mm jack`) | `GPIO 34` (ADC1_CH6) | Voltage-output CT (1V RMS max, built-in burden resistor) |
+| **SCT-013-010 / 030** | Sleeve (`3.5mm jack`) | **1.65V Bias Midpoint** (`3V3 —[10kΩ]—┬—[10kΩ]— GND`) | Centers AC sine wave at 1.65V so ESP32 reads both halves safely |
+| **Turbidity Module** | `VCC` / `GND` | `VIN` (5V USB) / `GND` | Set board switch to `A` (Analog) |
+| **Turbidity Module** | `A0` (Analog) | **10kΩ → `GPIO 35` ← 20kΩ → `GND`** | **Mandatory 5V → 3.3V divider** (`3.33V` max) |
+| **YF-S201 (1/2" Flow)** | Red / Black | `VIN` (5V USB) / `GND` | Screws into existing 1/2" outlet union |
+| **YF-S201 (1/2" Flow)** | Yellow (`SIG`) | **10kΩ → `GPIO 27` ← 20kΩ → `GND`** | **Mandatory 5V → 3.3V divider** |
+| **WS2812B 12-LED Ring** | `5V` / `GND` | `VIN` (5V USB) / `GND` | Keep brightness ≤ 55/255 on USB |
+| **WS2812B 12-LED Ring** | `DIN` | **330Ω → `GPIO 26`** | Protects first LED |
 
 ---
 
-## Voltage Divider Wiring (Use for BOTH Turbidity `A0` and YF-S201 `Yellow`)
+## 1. 5V → 3.3V Voltage Divider (Turbidity `A0` & YF-S201 `Yellow`)
 
 ```text
 Sensor 5V Output ──[ 10kΩ ]──┬──> ESP32 GPIO (35 or 27)
@@ -29,15 +25,16 @@ Sensor 5V Output ──[ 10kΩ ]──┬──> ESP32 GPIO (35 or 27)
                             GND
 ```
 
-*Math check:* `5.0V × (20kΩ / (10kΩ + 20kΩ)) = 3.33V` max at the ESP32 pin.
+## 2. 1.65V DC Bias Midpoint for `SCT-013` (Safe, Zero Exposed 220V)
 
----
+```text
+3V3 ──[ 10kΩ ]──┬──> SCT-013 Sleeve (GND ref)
+                ├──> (optional 10µF cap to GND)
+             [ 10kΩ ]
+                │
+               GND
 
-## Quick 3-Minute Bench Test Sequence (For Your Competition Video)
+SCT-013 Tip ───────> ESP32 GPIO 34 (ADC1_CH6)
+```
 
-1. Plug ESP32 into laptop/powerbank via USB.
-2. Connect your phone to Wi-Fi network **`GalonGuard-Demo`** (password: `galonguard`).
-3. Open **`http://192.168.4.1`** on your phone (or scan a printed QR code pointing to `http://192.168.4.1`).
-4. **Green State:** Shine the UV test flashlight into the light-tight PVC hood + dip the turbidity probe in clean tap water → LED ring turns **SOLID GREEN**, phone shows **VERIFIED SAFE**.
-5. **Fault #1 (Silent UV-C Burnout):** Turn off or block the UV flashlight → within 1 second, LED ring flips **SOLID RED**, phone flips to **UV-C LAMP FAULT**.
-6. **Fault #2 (Cloudy Water / Fouled Sleeve):** Dip the turbidity probe into water mixed with 2 drops of milk or coffee → LED ring flips **SOLID RED**, phone flips to **HIGH TURBIDITY / CHECK FILTER**.
+> **AC Clamp Tip:** Always clip the `SCT-013` around **ONE insulated wire only** (Live *or* Neutral — never both wires together inside a 2-core cable, because opposite currents cancel out to 0A). Never strip or touch bare 220V copper; clip only over intact insulation.
