@@ -74,7 +74,9 @@
   };
 
   const heroObserver = document.getElementById('hero-observer');
+  const heroDiagram = document.getElementById('hero-diagram');
   const heroReadout = document.getElementById('hero-readout');
+  const motionToggle = document.getElementById('motion-toggle');
   const simPanel = document.getElementById('sim-panel');
   const simDeviceState = document.getElementById('sim-device-state');
   const valUv = document.getElementById('val-uv');
@@ -92,6 +94,10 @@
     if (!mode) return;
 
     if (heroObserver) heroObserver.dataset.state = mode.state;
+    if (heroDiagram) {
+      heroDiagram.dataset.state = mode.state;
+      heroDiagram.dataset.mode = modeKey;
+    }
     if (heroReadout) heroReadout.innerHTML = mode.heroReadout;
     if (simPanel) simPanel.dataset.state = mode.state;
     if (simDeviceState) simDeviceState.textContent = mode.deviceState;
@@ -153,4 +159,11 @@
   bomButtons.forEach((btn) => {
     btn.addEventListener('click', () => applyBomView(btn.dataset.bom));
   });
+
+  if (motionToggle) {
+    motionToggle.addEventListener('click', () => {
+      const paused = document.body.classList.toggle('motion-paused');
+      motionToggle.textContent = paused ? 'Play motion' : 'Pause motion';
+    });
+  }
 })();
