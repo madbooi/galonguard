@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GalonGuard — Snap-on UV-C Water Safety Monitor for Refill Water Depots</title>
+  <meta name="description" content="A $45 snap-on UV-C, optical turbidity, and flow safety monitor with live QR verification for Indonesian refill water depots (DAMIU).">
+  <link rel="stylesheet" href="font.css">
+  <link rel="stylesheet" href="menu.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="menu.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Section 1: Opening (peek layout) -->
+  <header class="ts-peek" id="top">
+    <nav class="menu" data-ts-menu aria-label="Primary">
+      <a href="#top" rel="home" aria-current="page">GalonGuard</a>
+      <a href="#simulator">Live monitor</a>
+      <a href="#how-it-works">Optical mount</a>
+      <a href="#compare">Compare</a>
+      <a href="#hardware">Hardware BOM</a>
+      <a href="#pilot" data-ts-keep>2027 pilot</a>
+    </nav>
+
+    <h1 class="title">See if refill water is actually safe.</h1>
+    <p class="context">A $45 snap-on UV-C, turbidity, and flow monitor for Indonesian refill water depots. Green means sterilizing. Red means stop.</p>
+
+    <div class="work" aria-live="polite">
+      <div class="hero-observer" data-state="safe" id="hero-observer">
+        <svg viewBox="0 0 180 180" width="144" height="144" role="img" aria-label="GalonGuard LED status ring">
+          <circle cx="90" cy="90" r="76" fill="#E8EFEF" stroke="#0F1F22" stroke-width="2.5" />
+          <circle cx="90" cy="90" r="56" fill="none" stroke="var(--state-color)" stroke-width="14" class="ring-arc" />
+          <circle cx="90" cy="90" r="38" fill="#F4F7F6" stroke="#0F1F22" stroke-width="2" />
+          <circle cx="90" cy="90" r="14" fill="var(--state-color)" />
+        </svg>
+        <p class="observer-readout" id="hero-readout"><strong>Safe to dispense</strong> — 84 uW/cm² UV-C · 0.8 NTU</p>
+      </div>
+    </div>
+
+    <div class="action">
+      <a class="ts-button" href="#simulator">Test the live monitor</a>
+    </div>
+
+    <div class="other">
+      <figure class="hero-diagram">
+        <svg viewBox="0 0 380 340" width="380" height="340" role="img" aria-label="Cutaway of a stainless-steel refill depot UV-C chamber with GalonGuard snapped onto the quartz glass end-cap">
+          <!-- Stainless-steel UV-C chamber -->
+          <rect x="34" y="96" width="214" height="86" rx="14" fill="#DCE5E6" stroke="#0F1F22" stroke-width="2.5" />
+          <!-- Inlet / Outlet pipes -->
+          <rect x="66" y="54" width="28" height="42" fill="#E8EFEF" stroke="#0F1F22" stroke-width="2.5" />
+          <rect x="190" y="182" width="28" height="42" fill="#E8EFEF" stroke="#0F1F22" stroke-width="2.5" />
+          <!-- Quartz glass sleeve inside -->
+          <rect x="46" y="126" width="206" height="26" rx="6" fill="#F4F7F6" stroke="#1B4D7A" stroke-width="2" />
+          <!-- UV-C 254nm lamp core -->
+          <line x1="56" y1="139" x2="242" y2="139" stroke="#1B4D7A" stroke-width="6" stroke-linecap="round" class="uv-beam" />
+          <!-- GalonGuard snap-on end-cap hood -->
+          <path d="M248 104 h52 a14 14 0 0 1 14 14 v42 a14 14 0 0 1 -14 14 h-52 z" fill="#0F1F22" />
+          <!-- Photodiode aperture -->
+          <rect x="248" y="130" width="12" height="18" fill="#1B4D7A" />
+          <!-- Status LED strip on collar -->
+          <rect x="288" y="114" width="12" height="50" rx="6" fill="var(--state-color)" />
+          <!-- Flow & turbidity inline block -->
+          <rect x="172" y="224" width="64" height="40" rx="6" fill="#0F1F22" />
+          <circle cx="204" cy="244" r="9" fill="#F4F7F6" />
+          <!-- Wire from end-cap to inline block -->
+          <path d="M280 174 v70 h-44" fill="none" stroke="#445A5E" stroke-width="2.5" stroke-dasharray="5 4" />
+          <!-- Callout labels -->
+          <text x="42" y="42" class="svg-label">Water in</text>
+          <text x="256" y="88" class="svg-label-strong">GalonGuard hood</text>
+          <text x="256" y="196" class="svg-sub">Quartz end-cap</text>
+          <text x="148" y="290" class="svg-label">Turbidity + flow sensor</text>
+          <text x="54" y="118" class="svg-sub">304 stainless UV chamber</text>
+        </svg>
+        <figcaption class="diagram-caption">Concept hardware layout: light-tight UV sensor hood clamps onto the removable quartz sleeve end-cap with zero pipe drilling.</figcaption>
+      </figure>
+    </div>
+  </header>
+
+  <main id="main" class="ts-flow">
+    <!-- Section 2: Problem evidence + interactive live simulator (piece-2) -->
+    <section class="piece-2" id="simulator" aria-labelledby="sim-heading">
+      <div class="records">
+        <h2 class="section-lead ts-title" id="sim-heading">Why 43.4% of refill water fails E. coli checks</h2>
+        <dl class="evidence-list">
+          <div class="evidence-row">
+            <dt>36.9% of Indonesian households</dt>
+            <dd>Roughly 100 million people rely on neighborhood refill depots (<em>Depot Air Minum Isi Ulang</em> / DAMIU) at Rp 4,000–7,000 per 19L galon as their main drinking water source (Kemenkes RI SKAMRT).</dd>
+          </div>
+          <div class="evidence-row">
+            <dt>43.40% fail for fecal E. coli</dt>
+            <dd>Kemenkes RI surveillance shows nearly half of refill depot samples fail bacteriological standards. UV-C lamps lose germicidal 254nm output while still glowing faint blue to the naked eye, and mineral buildup clouds the quartz sleeve.</dd>
+          </div>
+          <div class="evidence-row">
+            <dt>29 blind days every month</dt>
+            <dd>Official lab checks cost Rp 150,000–300,000 per test and inspect water once a month at best. Neither the depot owner nor the customer knows if sterilization silently failed yesterday.</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="work">
+        <div class="simulator-panel" data-state="safe" id="sim-panel">
+          <div class="sim-controls" role="group" aria-label="Simulate depot water condition">
+            <button type="button" class="sim-btn" data-mode="safe" aria-pressed="true">
+              <span class="sim-swatch swatch-safe" aria-hidden="true"></span>
+              <span>Normal sterilization</span>
+            </button>
+            <button type="button" class="sim-btn" data-mode="uv-fail" aria-pressed="false">
+              <span class="sim-swatch swatch-fault" aria-hidden="true"></span>
+              <span>Silent UV-C lamp burnout</span>
+            </button>
+            <button type="button" class="sim-btn" data-mode="turbid" aria-pressed="false">
+              <span class="sim-swatch swatch-fault" aria-hidden="true"></span>
+              <span>Cloudy water / fouled sleeve</span>
+            </button>
+          </div>
+
+          <div class="sim-stage">
+            <div class="sim-device">
+              <div class="device-header">
+                <span class="status-dot" aria-hidden="true"></span>
+                <strong id="sim-device-state">GREEN — STERILIZING</strong>
+              </div>
+              <dl class="telemetry-grid">
+                <div>
+                  <dt>UV-C Intensity</dt>
+                  <dd><span id="val-uv">84</span> <span class="unit">uW/cm²</span></dd>
+                </div>
+                <div>
+                  <dt>Optical Turbidity</dt>
+                  <dd><span id="val-ntu">0.8</span> <span class="unit">NTU</span></dd>
+                </div>
+                <div>
+                  <dt>Dispense Flow</dt>
+                  <dd><span id="val-flow">4.2</span> <span class="unit">L/min</span></dd>
+                </div>
+                <div>
+                  <dt>Last Sensor Check</dt>
+                  <dd><span id="val-time">Live · 2s ago</span></dd>
+                </div>
+              </dl>
+              <p class="sim-explanation" id="sim-explanation">
+                UV-C irradiance exceeds the germicidal threshold and water clarity is below 2.0 NTU. The depot LED ring stays green and the public QR page shows verified status.
+              </p>
+            </div>
+
+            <div class="sim-phone" aria-label="Customer QR trust screen preview">
+              <div class="phone-bar">
+                <span>Customer QR scan preview</span>
+                <span id="qr-depot-id">Depot #BLI-04 · Sample</span>
+              </div>
+              <div class="phone-status" id="qr-status-box">
+                <p class="phone-verdict" id="qr-verdict">Verified Safe</p>
+                <p class="phone-detail" id="qr-detail">UV-C active · Clear flow · Updated 2s ago</p>
+              </div>
+              <p class="phone-note" id="qr-action-note">Customer scans the sticker on the glass counter before paying Rp 5,000.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Material & Optical Physics (piece-3) -->
+    <section class="piece-3" id="how-it-works" aria-labelledby="physics-heading">
+      <div class="other">
+        <h2 class="heading ts-title" id="physics-heading">Zero drilling into stainless steel</h2>
+      </div>
+
+      <div class="work">
+        <figure class="detail-diagram">
+          <svg viewBox="0 0 760 280" width="760" height="280" role="img" aria-label="Cross-section of the removable quartz sleeve end-cap showing UV-C light reaching the photodiode through quartz glass">
+            <!-- Left: stainless chamber cutaway -->
+            <rect x="24" y="42" width="380" height="196" rx="12" fill="#DCE5E6" stroke="#0F1F22" stroke-width="2.5" />
+            <text x="44" y="74" class="svg-label-strong">Opaque 304 stainless steel housing</text>
+            <text x="44" y="96" class="svg-sub">Blocks 100% of 254nm UV-C — sensors cannot read through the wall</text>
+
+            <!-- Water region -->
+            <rect x="40" y="114" width="348" height="106" rx="6" fill="#EDF4F7" stroke="#1B4D7A" stroke-width="1.5" />
+            <!-- Quartz sleeve -->
+            <rect x="52" y="144" width="380" height="46" rx="8" fill="#FFFFFF" stroke="#1B4D7A" stroke-width="2.5" />
+            <line x1="66" y1="167" x2="416" y2="167" stroke="#1B4D7A" stroke-width="8" stroke-linecap="round" />
+
+            <!-- Existing threaded end-cap ring -->
+            <rect x="396" y="124" width="36" height="86" rx="4" fill="#95A7AA" stroke="#0F1F22" stroke-width="2.5" />
+
+            <!-- GalonGuard light-tight hood -->
+            <rect x="432" y="114" width="166" height="106" rx="12" fill="#0F1F22" />
+            <!-- Photodiode chip -->
+            <rect x="442" y="148" width="24" height="38" rx="3" fill="#1B4D7A" stroke="#F4F7F6" stroke-width="1.5" />
+            <!-- ESP32 module -->
+            <rect x="492" y="136" width="84" height="62" rx="6" fill="#213539" stroke="#95A7AA" stroke-width="1.5" />
+            <text x="506" y="171" fill="#F4F7F6" font-size="13" font-weight="600">ESP32</text>
+
+            <!-- LED ring indicator on outer face -->
+            <rect x="598" y="126" width="16" height="82" rx="8" fill="#0F7B4D" />
+
+            <!-- Annotation lines -->
+            <text x="432" y="74" class="svg-label-strong">Removable quartz end-cap mount</text>
+            <text x="432" y="96" class="svg-sub">UV-C passes through the quartz glass end-cap straight to the photodiode</text>
+            <text x="628" y="162" class="svg-label-strong">LED ring</text>
+            <text x="628" y="182" class="svg-sub">Visible from street</text>
+          </svg>
+        </figure>
+      </div>
+
+      <p class="context">
+        Every standard Rp 25M–45M Indonesian DAMIU sterilizer already uses a removable quartz glass sleeve inside its stainless UV chamber. GalonGuard clamps a light-tight sensor hood onto that existing end-cap in five minutes — no welding, no pipe cutting, and no plumbing license required.
+      </p>
+    </section>
+
+    <!-- Section 4: Comparison on one axis (piece-4) -->
+    <section class="piece-4" id="compare" aria-labelledby="compare-heading">
+      <h2 class="heading ts-title" id="compare-heading">Industrial safety at 2% of the cost</h2>
+
+      <div class="work">
+        <div tabindex="0" role="region" aria-labelledby="compare-table-caption" class="table-wrapper">
+          <table class="compare-table">
+            <caption id="compare-table-caption">Price and monitoring coverage compared across water safety options</caption>
+            <thead>
+              <tr>
+                <th scope="col">Option</th>
+                <th scope="col">Upfront cost</th>
+                <th scope="col">24/7 UV + clarity</th>
+                <th scope="col">Customer QR trust</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Viqua / Trojan UV System</th>
+                <td>$1,500–$4,500+</td>
+                <td>UV probe only ($250–$450)</td>
+                <td>None</td>
+              </tr>
+              <tr>
+                <th scope="row">APOSUN Industrial Probe</th>
+                <td>$150–$350</td>
+                <td>UV only (needs controller)</td>
+                <td>None</td>
+              </tr>
+              <tr>
+                <th scope="row">Monthly Lab Test (SLHS)</th>
+                <td>Rp 150k–300k / mo</td>
+                <td>1 day of 30 (snapshot)</td>
+                <td>Paper on wall</td>
+              </tr>
+              <tr class="row-highlight">
+                <th scope="row">GalonGuard (Target v1)</th>
+                <td>~$45 (Rp 720k)</td>
+                <td>UV-C + turbidity + flow</td>
+                <td>Live QR + LED ring</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="other">
+        <div class="axis-bars" aria-label="Upfront hardware cost comparison">
+          <div class="bar-row">
+            <span class="bar-name">Viqua / Trojan monitored UV</span>
+            <div class="bar-track"><div class="bar-fill bar-incumbent" style="--pct: 100%"></div></div>
+            <span class="bar-val">$1,500–$4,500+</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-name">APOSUN sensor probe alone</span>
+            <div class="bar-track"><div class="bar-fill bar-mid" style="--pct: 24%"></div></div>
+            <span class="bar-val">$150–$350</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-name">GalonGuard commercial target</span>
+            <div class="bar-track"><div class="bar-fill bar-ours" style="--pct: 3.5%"></div></div>
+            <span class="bar-val">~$45</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="context">
+        Industrial UV monitors are engineered for municipal water plants, not neighborhood depots selling 19-liter refills for Rp 5,000. Collapsing hardware cost by 95%+ makes continuous monitoring viable for every depot owner in Indonesia, the Philippines, Mexico, and India.
+      </p>
+    </section>
+
+    <!-- Section 5: Setting in use (piece-5) -->
+    <section class="piece-5" aria-label="GalonGuard installed at a neighborhood refill depot">
+      <div class="work">
+        <figure class="setting-frame">
+          <svg viewBox="0 0 840 340" width="840" height="340" role="img" aria-label="Neighborhood refill water depot storefront showing a 19-liter galon bottle, stainless filling cabinet with a green GalonGuard ring, and a QR verification sticker on the glass">
+            <!-- Storefront glass wall -->
+            <rect x="20" y="24" width="800" height="292" rx="12" fill="#E8EFEF" stroke="#0F1F22" stroke-width="2.5" />
+            <!-- Counter top -->
+            <rect x="20" y="238" width="800" height="78" fill="#DCE5E6" stroke="#0F1F22" stroke-width="2.5" />
+            <!-- Stainless filling cabinet -->
+            <rect x="70" y="64" width="290" height="174" rx="6" fill="#F4F7F6" stroke="#0F1F22" stroke-width="2.5" />
+            <line x1="215" y1="64" x2="215" y2="238" stroke="#0F1F22" stroke-width="2" />
+            <!-- 19L Galon bottle inside booth (familiar scale) -->
+            <path d="M126 124 h34 v14 l16 14 v78 h-66 v-78 l16 -14 z" fill="#C9E2EC" stroke="#1B4D7A" stroke-width="2.5" />
+            <text x="115" y="264" class="svg-label">19L galon (Rp 5,000)</text>
+            <!-- GalonGuard mounted inside top of cabinet -->
+            <rect x="242" y="96" width="96" height="34" rx="8" fill="#0F1F22" />
+            <circle cx="320" cy="113" r="10" fill="#0F7B4D" />
+            <text x="234" y="152" class="svg-sub">Green ring visible</text>
+            <text x="234" y="168" class="svg-sub">through glass</text>
+
+            <!-- QR Trust Sticker on storefront glass -->
+            <rect x="446" y="84" width="144" height="126" rx="10" fill="#FFFFFF" stroke="#0F1F22" stroke-width="2.5" />
+            <!-- Simplified geometric QR grid -->
+            <rect x="466" y="102" width="32" height="32" fill="#0F1F22" />
+            <rect x="473" y="109" width="18" height="18" fill="#FFFFFF" />
+            <rect x="478" y="114" width="8" height="8" fill="#0F1F22" />
+            <rect x="538" y="102" width="32" height="32" fill="#0F1F22" />
+            <rect x="545" y="109" width="18" height="18" fill="#FFFFFF" />
+            <rect x="550" y="114" width="8" height="8" fill="#0F1F22" />
+            <rect x="466" y="150" width="32" height="32" fill="#0F1F22" />
+            <rect x="473" y="157" width="18" height="18" fill="#FFFFFF" />
+            <rect x="478" y="162" width="8" height="8" fill="#0F1F22" />
+            <rect x="510" y="112" width="14" height="14" fill="#0F7B4D" />
+            <rect x="510" y="138" width="14" height="14" fill="#0F1F22" />
+            <rect x="536" y="148" width="14" height="14" fill="#0F1F22" />
+            <rect x="556" y="166" width="14" height="14" fill="#0F1F22" />
+            <text x="454" y="226" class="svg-label-strong">Live QR sticker</text>
+
+            <!-- Plastic waste reduction callout -->
+            <rect x="634" y="84" width="154" height="126" rx="10" fill="#F4F7F6" stroke="#445A5E" stroke-width="1.5" />
+            <text x="650" y="118" class="svg-label-strong">Circular 19L loop</text>
+            <text x="650" y="142" class="svg-sub">Trusted refill depots</text>
+            <text x="650" y="160" class="svg-sub">keep families off</text>
+            <text x="650" y="178" class="svg-sub">single-use plastic</text>
+            <text x="650" y="196" class="svg-sub">water bottles.</text>
+          </svg>
+          <figcaption class="diagram-caption">In-depot placement: customers see the LED status ring and can scan the live QR badge before refilling a 19L galon.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Section 6: Honest limits & regulatory scope (piece-6) -->
+    <section class="piece-6" aria-labelledby="limits-heading">
+      <h2 class="heading ts-title" id="limits-heading">What GalonGuard does not replace.</h2>
+      <div class="context limits-copy">
+        <p>
+          GalonGuard is a continuous physical-layer safeguard, not a biological lab. It catches silent UV-C lamp failure, fouled quartz sleeves, cloudy source water, and bypassed flow 24/7 between scheduled tests.
+        </p>
+        <p>
+          It is designed to <strong>complement</strong> — never replace — official Kemenkes <em>Sertifikat Laik Higiene Sanitasi</em> (SLHS) microbiological lab inspections.
+        </p>
+        <p>
+          For the Rp 350,000 bench proof-of-concept, the sensor hood uses a <code>GUVA-S12SD</code> (240–370nm) photodiode to prove optical readout and Green-to-Red alerting. Production v1 swaps to a narrowband 254nm AlGaN/SiC UV-C photodiode so ambient light and non-germicidal wavelengths cannot skew readings.
+        </p>
+      </div>
+    </section>
+
+    <!-- Section 7: Interactive BOM & Unit Economics (piece-7) -->
+    <section class="piece-7" id="hardware" aria-labelledby="bom-heading">
+      <div class="work">
+        <div class="bom-card">
+          <div class="bom-head">
+            <h2 class="ts-title bom-title" id="bom-heading">Bench prototype vs. commercial unit economics</h2>
+            <p class="bom-summary" id="bom-summary">Built from off-the-shelf Tokopedia parts in Indonesia for ~Rp 350,000 ($22) to prove the hardware loop before manufacturing.</p>
+          </div>
+
+          <div tabindex="0" role="region" aria-labelledby="bom-heading" class="table-wrapper">
+            <table class="bom-table" id="bom-table">
+              <thead>
+                <tr>
+                  <th scope="col">Component / Line Item</th>
+                  <th scope="col">Specification</th>
+                  <th scope="col">Est. Cost</th>
+                </tr>
+              </thead>
+              <tbody id="bom-rows">
+                <!-- Populated & synced by app.js, with full static fallback below -->
+                <tr>
+                  <th scope="row">ESP32 DevKit</th>
+                  <td>Wi-Fi microcontroller + web telemetry</td>
+                  <td>Rp 75,000</td>
+                </tr>
+                <tr>
+                  <th scope="row">GUVA-S12SD UV Sensor</th>
+                  <td>240–370nm photodiode (bench proof-of-concept)</td>
+                  <td>Rp 42,000</td>
+                </tr>
+                <tr>
+                  <th scope="row">Optical Turbidity Sensor</th>
+                  <td>Inline NTU cloudiness detection</td>
+                  <td>Rp 135,000</td>
+                </tr>
+                <tr>
+                  <th scope="row">YF-S201 Flow Sensor</th>
+                  <td>Hall-effect water flow verification</td>
+                  <td>Rp 48,000</td>
+                </tr>
+                <tr>
+                  <th scope="row">LED Ring + PVC Test Pipe</th>
+                  <td>Green/Red status ring + light-tight hood</td>
+                  <td>Rp 50,000</td>
+                </tr>
+                <tr class="row-highlight">
+                  <th scope="row">Total Bench Prototype BOM</th>
+                  <td>Self-funded build · Tokopedia Indonesia</td>
+                  <td>~Rp 350,000 ($22)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="action">
+        <div class="bom-toggle" role="group" aria-label="Choose cost breakdown view">
+          <button type="button" class="toggle-btn" data-bom="prototype" aria-pressed="true">Bench prototype (~Rp 350k)</button>
+          <button type="button" class="toggle-btn" data-bom="commercial" aria-pressed="false">Commercial v1 ($45 retail)</button>
+        </div>
+        <p class="bom-footnote" id="bom-footnote">Prototype funded by local web design revenue — zero external investor dependency.</p>
+      </div>
+    </section>
+
+    <!-- Section 8: Pilot roadmap & next step (piece-8) -->
+    <section class="piece-8" id="pilot" aria-labelledby="pilot-heading">
+      <h2 class="heading ts-title" id="pilot-heading">Concept &amp; prototype build — Bali, Jan–Feb 2027.</h2>
+      <div class="context pilot-copy">
+        <p>
+          GalonGuard is an independent student hardware concept by Sammy Alimam in Bali, Indonesia. No depots have been billed yet — the bench prototype and field validation across 8–10 local refill water depots are scheduled for January 2027 ahead of The Earth Prize, National Geographic Slingshot Challenge, and the 2027 Blue Ocean Student Entrepreneur Competition.
+        </p>
+      </div>
+      <div class="action">
+        <a class="ts-button" href="https://github.com/madbooi/galonguard" target="_blank" rel="noopener noreferrer">View concept repository on GitHub</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>GalonGuard concept site · Built by Sammy Alimam in Bali, Indonesia · Public Sans licensed under <a href="OFL.txt">OFL.txt</a>.</p>
+  </footer>
+</body>
+</html>
