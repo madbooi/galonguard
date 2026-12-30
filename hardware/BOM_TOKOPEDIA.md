@@ -1,41 +1,50 @@
-# GalonGuard — Tokopedia Indonesia Bench Prototype BOM
+# GalonGuard — Complete Build Checklist (Shopee & Tokopedia Only)
 
-**Target Budget:** ~Rp 345,000 – Rp 395,000 (~$22–$25 USD)  
-**Purpose:** Build a real, working Green-to-Red + live QR phone demo on your desk and at Bali refill depots before committing to custom PCBs or narrowband 254nm AlGaN/SiC photodiodes.
-
----
-
-## 1. Verified Direct Product Listings (Indonesia)
-
-| # | Item | Direct Store Listing | Est. Price (IDR) | Notes |
-| :---: | :--- | :--- | :---: | :--- |
-| 1 | **ESP32 DevKitC V4 (ESP32-WROOM-32D)** | [Digiware Store (Surabaya)](https://digiwarestore.com/id/internet-of-things-iot/esp32-devkitc-v4-esp32-wroom-32d-micro-usb-432457.html) | Rp 65,000 – 95,000 | Built-in Wi-Fi + ADC1 (`GPIO 34`, `35`) |
-| 2 | **GUVA-S12SD UV Sensor Module (240–370nm)** | [CNC Store Bandung](https://cncstorebandung.com/product/wcmcu-guva-s12sd-ultraviolet-sensor-module-sensor-intensitas-sinar-matahari-uv-high-sensitivity-untuk-arduino-iot/) · [Digiware Store](https://digiwarestore.com/en/light-imaging/sensor-ultraviolet-uv-module-guva-s12sd-292013.html) | Rp 28,500 – 135,500 | Runs natively on **3.3V**; CNC Store is cheapest |
-| 3 | **Analog Optical Turbidity Sensor** | [Digiware Store (Surabaya)](https://digiwarestore.com/id/sensor-other/analog-turbidity-sensor-for-arduino-296297.html) | Rp 110,000 – 175,000 | Waterproof probe + driver board |
-| 4 | **YF-S201 Water Flow Sensor (1/2 inch)** | [CNC Store Bandung](https://cncstorebandung.com/product/yf-s201-water-flow-sensor-aliran-air-hall-1-2-1-30l-min-2-0mpa/) | Rp 30,000 – 50,000 | Hall-effect pulse output; fits standard 1/2" pipe |
-| 5 | **WS2812B 12-LED Ring (5V)** | [RajaCell ID (Tokopedia Surabaya)](https://www.tokopedia.com/rajacell-id/round-led-rgb-12bit-ws2812-ws2812b-5050-builtin-driver-neopixel) | Rp 19,000 – 25,000 | Bright Green/Red status ring |
-| 6 | **Breadboard 400-Tie** | [RajaCell ID (Tokopedia)](https://www.tokopedia.com/rajacell-id/breadboard-400-point-transparant-project-proto-bread-board-protoboard) · [Digiware Store](https://digiwarestore.com/id/accessory-other/breadboard-400-tie-point-623332.html) | Rp 8,000 – 15,000 | Solderless prototyping |
-| 7 | **Jumper Wires (Male-to-Male 65pcs / 20cm)** | [Digiware Store (65pcs)](https://digiwarestore.com/id/jump-wire/kabel-jumper-arduino-male-to-male-dupont-isi-65-kabel-panjang-mix-331129.html) · [CNC Store (65pcs)](https://cncstorebandung.com/product/65pcs-jumper-cable-male-to-male-for-breadboard/) | Rp 12,000 – 20,000 | Grab 1 set M-F too if needed for sensors |
-| 8 | **Resistors 10kΩ & 20kΩ (1/4W, 10 pcs)** | [ElanTech (Shopee)](https://shopee.co.id/Resistor-10k-11k-12k-15k-18k-20k-22k-27k-30k-33k-1-4W-1-Metal-Film-0.25W-10k-33k-Taiwan-per-10-pcs-ElanTech-i.303264371.53771670238) | Rp 3,000 – 8,000 | **Mandatory 5V → 3.3V divider** (also add 330Ω for LED ring) |
-| 9 | **365nm UV Mini Flashlight (Bench Test Source)** | [Shopee Indonesia](https://shopee.co.id/365nm-UV-Flashlight-Professional-Ultraviolet-Blacklight-for-Fluorescence-Detection-Authentication-Scorpion-Hunting-and-Pet-Stain-Finding-i.1306539248.51961272653) | Rp 45,000 – 85,000 | Safe desk UV source to trigger `GUVA-S12SD` on camera |
-| 10 | **PVC Pipe + End-Cap + Black Electrical Tape** | Local *toko bangunan* (Bali) | Rp 15,000 – 25,000 | Light-tight optical hood mock-up |
-
-**Tip to save *ongkir* to Bali:** **Digiware Store** and **RajaCell ID** are both based in **Surabaya** (right across the strait from Bali — 1–2 day shipping), and **CNC Store Bandung** also has an official Tokopedia store (`tokopedia.com/cncstorebandung`) so you can bundle multiple parts into 1–2 carts.
+Everything you could possibly need to build, test, film, and carry the working **GalonGuard** bench prototype to Bali refill water depots — with verified direct **Tokopedia** and **Shopee** product links only.
 
 ---
 
-## 2. Critical Hardware Safety Notes (Read Before Powering On)
+## 1. Core Electronics (Buy Online — Shopee / Tokopedia)
 
-1. **Protect Your ESP32 Pins (5V → 3.3V):**
-   - ESP32 GPIO & ADC pins are **3.3V MAX**.
-   - The **Turbidity module (`A0`)** and **YF-S201 (`Signal`)** run on **5V**. Never wire their signal pins straight to the ESP32!
-   - Use a simple **10kΩ + 20kΩ resistor divider** on both signal lines (`5V × 20k / (10k + 20k) = 3.33V` — completely safe).
-2. **Never Use ADC2 Pins With Wi-Fi:**
-   - On ESP32, `ADC2` stops working whenever Wi-Fi is turned on.
-   - Always use **ADC1 pins** (`GPIO 34` for UV, `GPIO 35` for Turbidity).
-3. **UV-C Eye & Skin Safety:**
-   - Real depot 254nm UV-C germicidal lamps cause instant eye/skin burns if viewed bare. **Never open a live depot UV lamp housing to look at the bulb.**
-   - On your desk, test the `GUVA-S12SD` safely with a low-power 365nm UV flashlight or indirect daylight (keep UV light pointed away from eyes).
-4. **Bench-to-Production Sensor Upgrade (Honest Pitch Note):**
-   - The `GUVA-S12SD` (240–370nm) is ideal for the Rp 350k bench proof-of-concept.
-   - Commercial v1 replaces it with a **narrowband 254nm AlGaN/SiC UV-C photodiode** so non-germicidal visible/UV-A light cannot cause false greens.
+| # | Part | Qty | Direct Tokopedia / Shopee Link | Est. Price | Why You Need It |
+| :---: | :--- | :---: | :--- | :---: | :--- |
+| 1 | **ESP32 DevKit** | 1 | [RajaCell ID (Tokopedia)](https://www.tokopedia.com/rajacell-id/esp32-esp32s-esp-32-chip-wifi-bluetooth-dual-core-esp8266-esp-32s) · [CNC Store (Tokopedia)](https://www.tokopedia.com/cncstorebandung/esp32-esp-32-devkitc-v4-wroom-32u-wifi-bluetooth-development-board) | Rp 65k–85k | Brain + Wi-Fi AP for live QR phone page |
+| 2 | **GUVA-S12SD UV Sensor (240–370nm)** | 1 | [Shopee (Surabaya)](https://shopee.co.id/GUVA-S12SD-UV-Sensor-Ultraviolet-Intensity-Detection-Module-i.272713392.9102273375) | Rp 30k–50k | Reads UV intensity through quartz end-cap (3.3V native) |
+| 3 | **Analog Optical Turbidity Sensor** | 1 | [RajaCell ID (Tokopedia)](https://www.tokopedia.com/rajacell-id/turbidity-sensor-module-deteksi-kualitas-kejernihan-air-for-arduino) | Rp 110k–160k | Detects cloudy water / fouled sleeve |
+| 4 | **YF-S201 Water Flow Sensor (1/2")** | 1 | [Tokopedia (e-overflow)](https://www.tokopedia.com/e-overflow/yf-s201-water-flow-sensor-aliran-air-flowmeter-1-30-l-min-1-2-inch) · [Tokopedia (tokoasia)](https://www.tokopedia.com/tokoasia-jkt/yf-s201-water-flow-sensor-1-2-0-5inch-aliran-air-1730717958206097359) | Rp 30k–50k | Verifies active water dispense flow |
+| 5 | **WS2812B 12-LED Ring (5V)** | 1 | [RajaCell ID (Tokopedia)](https://www.tokopedia.com/rajacell-id/round-led-rgb-12bit-ws2812-ws2812b-5050-builtin-driver-neopixel) | Rp 19k–25k | Bright Green → Red status ring for camera & depot |
+| 6 | **Breadboard 400-Tie** | 1 | [RajaCell ID (Tokopedia)](https://www.tokopedia.com/rajacell-id/breadboard-400-point-transparant-project-proto-bread-board-protoboard) | Rp 8k–15k | Solderless prototyping board |
+| 7 | **Jumper Wires (40pcs M-M + M-F)** | 2 sets | [CNC Store (Tokopedia)](https://www.tokopedia.com/cncstorebandung/kabel-jumper-40pcs-20cm-male-to-female-female-to-female-male-to-male-dupont-kabel-koneksi-untuk-breadboard-1731756147310626366) | Rp 12k–20k | Pick **1× Male-to-Male** + **1× Male-to-Female** (20cm) |
+| 8 | **Resistors 10kΩ, 20kΩ, 330Ω (1/4W)** | 1 pack each | [10kΩ / 20kΩ — Shopee](https://shopee.co.id/Resistor-10k-11k-12k-15k-18k-20k-22k-27k-30k-33k-1-4W-1-Metal-Film-0.25W-10k-33k-Taiwan-per-10-pcs-ElanTech-i.303264371.53771670238) · [330Ω / 10kΩ — CNC Store (Tokopedia)](https://www.tokopedia.com/cncstorebandung/10x-resistor-1-4w-1-metal-film-value-1k-10k-220-330-4k7-10-100-470-ohm-untuk-arduino-elektronika-diy-1732355104787957310) | Rp 5k–10k | **Mandatory 5V → 3.3V divider** (10k + 20k) + LED protection (330Ω) |
+| 9 | **365nm UV Mini Flashlight** | 1 | [Shopee](https://shopee.co.id/365nm-UV-Flashlight-Professional-Ultraviolet-Blacklight-for-Fluorescence-Detection-Authentication-Scorpion-Hunting-and-Pet-Stain-Finding-i.1306539248.51961272653) | Rp 45k–85k | Safe desk UV light source to test `GUVA-S12SD` on camera |
+| 10 | *(Optional)* **ESP32 Screw Terminal Breakout Board** | 1 | [RajaCell ID (Tokopedia)](https://www.tokopedia.com/rajacell-id/38pin-esp-32-breakout-board-for-esp32-terminal-power-gpio-expansion) | Rp 35k–40k | Match pin count (30-pin vs 38-pin) so wires never pop loose during Bali depot field demos |
+
+---
+
+## 2. Power, Cables & Tools (Check What You Already Have at Home)
+
+- **USB Data Cable (Micro-USB or Type-C — match your ESP32):** MUST be a **data-capable** cable, NOT a cheap charge-only cable (charge-only cables won't show a COM port on Windows).
+- **5V Power Bank:** Lets you carry the working GalonGuard rig into Bali refill depots with zero wall outlet needed.
+- **Small Flathead / Phillips Screwdriver:** Needed if you get the screw terminal shield or to adjust the turbidity board's potentiometer.
+- **Scissors / Cutter & Double-Sided Tape:** For trimming the optical hood and mounting the LED ring cleanly for your pitch video.
+- *(Optional if you want permanent wiring later):* Soldering iron + tin + heat-shrink tubing + basic digital multimeter (super handy to verify the `3.33V` voltage divider output before plugging into GPIO 35/27).
+
+---
+
+## 3. Physical Mock-Up & Demo Materials (Local Bali *Toko Bangunan* / Kitchen — ~Rp 20k)
+
+- **Short 1/2" or 3/4" PVC Pipe (~15–20 cm) + 1 PVC End-Cap:** Simulates the UV chamber quartz end-cap hood on camera.
+- **Black Electrical Tape (*Isolasi Hitam*):** Wraps the `GUVA-S12SD` hood so room light cannot leak in (makes your Green → Red demo 100% reliable!).
+- **Zip Ties (*Kabel Ties*) or Hose Clamp:** Lets you physically snap/clamp the hood onto a pipe in 5 seconds on camera.
+- **2 Clear Plastic Cups + Clean Water + 2 Drops of Milk/Coffee:** Instant desk turbidity fault demo (dip probe in clean cup = **Green**, dip in milky cup = **Red**).
+- **Printed QR Code Sticker:** Print a QR code pointing to `http://192.168.4.1` so you can scan it live on your phone during the Blue Ocean / NatGeo Slingshot video.
+
+---
+
+## 4. Free Software Needed on Your ThinkPad
+
+1. **Arduino IDE 2.x** (free)
+2. **ESP32 Board Package** (by Espressif Systems, via Boards Manager)
+3. **CP2102 or CH340 USB-to-Serial Driver** (depends on which USB chip your ESP32 board uses)
+4. **Adafruit NeoPixel Library** (via Arduino Library Manager)
+5. Firmware file: `galonguard_firmware.ino` (already in this folder)
